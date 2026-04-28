@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_medical_patient_user,medical.patient user,model_medical_patient,base.group_user,1,1,1,0
+access_medical_patient_manager,medical.patient manager,model_medical_patient,base.group_system,1,1,1,1
+access_medical_clinic_user,medical.clinic user,model_medical_clinic,base.group_user,1,0,0,0
+access_medical_clinic_manager,medical.clinic manager,model_medical_clinic,base.group_system,1,1,1,1
+access_medical_clinic_service_user,medical.clinic.service user,model_medical_clinic_service,base.group_user,1,0,0,0
+access_medical_clinic_service_manager,medical.clinic.service manager,model_medical_clinic_service,base.group_system,1,1,1,1
+access_medical_doctor_user,medical.doctor user,model_medical_doctor,base.group_user,1,0,0,0
+access_medical_doctor_manager,medical.doctor manager,model_medical_doctor,base.group_system,1,1,1,1
+access_medical_appointment_user,medical.appointment user,model_medical_appointment,base.group_user,1,1,1,0
+access_medical_appointment_manager,medical.appointment manager,model_medical_appointment,base.group_system,1,1,1,1
+access_medical_appointment_service_user,medical.appointment.service user,model_medical_appointment_service,base.group_user,1,1,1,1
+access_medical_appointment_service_manager,medical.appointment.service manager,model_medical_appointment_service,base.group_system,1,1,1,1
+access_medical_finance_wizard_user,medical.finance.report.wizard user,model_medical_finance_report_wizard,base.group_user,1,1,1,1
+access_medical_finance_wizard_manager,medical.finance.report.wizard manager,model_medical_finance_report_wizard,base.group_system,1,1,1,1

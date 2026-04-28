@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Clinics -->
+        <record id="clinic_dental" model="medical.clinic">
+            <field name="name">Dental Clinic</field>
+            <field name="code">DENTAL</field>
+            <field name="visit_price">150.0</field>
+            <field name="color">1</field>
+            <field name="description">General dentistry and oral health</field>
+        </record>
+        <record id="clinic_derma" model="medical.clinic">
+            <field name="name">Dermatology Clinic</field>
+            <field name="code">DERMA</field>
+            <field name="visit_price">200.0</field>
+            <field name="color">2</field>
+        </record>
+        <record id="clinic_general" model="medical.clinic">
+            <field name="name">General Practice</field>
+            <field name="code">GP</field>
+            <field name="visit_price">100.0</field>
+            <field name="color">3</field>
+        </record>
+
+        <!-- Demo Services for Dental -->
+        <record id="service_extraction" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_dental"/>
+            <field name="name">Tooth Extraction</field>
+            <field name="code">DENT-EXT</field>
+            <field name="price">250.0</field>
+        </record>
+        <record id="service_restorative" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_dental"/>
+            <field name="name">Restorative Treatment (Filling)</field>
+            <field name="code">DENT-REST</field>
+            <field name="price">350.0</field>
+        </record>
+        <record id="service_scaling" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_dental"/>
+            <field name="name">Teeth Scaling &amp; Cleaning</field>
+            <field name="code">DENT-SCALE</field>
+            <field name="price">180.0</field>
+        </record>
+        <record id="service_xray" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_dental"/>
+            <field name="name">Dental X-Ray</field>
+            <field name="code">DENT-XRAY</field>
+            <field name="price">120.0</field>
+        </record>
+
+        <!-- Demo Services for Derma -->
+        <record id="service_derma_consult" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_derma"/>
+            <field name="name">Skin Analysis</field>
+            <field name="code">DERM-ANAL</field>
+            <field name="price">150.0</field>
+        </record>
+        <record id="service_derma_laser" model="medical.clinic.service">
+            <field name="clinic_id" ref="clinic_derma"/>
+            <field name="name">Laser Session</field>
+            <field name="code">DERM-LASER</field>
+            <field name="price">500.0</field>
+        </record>
+    </data>
+</odoo>

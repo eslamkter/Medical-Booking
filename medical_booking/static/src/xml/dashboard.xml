@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="medical_booking.Dashboard">
+    <div class="mb_dashboard">
+        <t t-if="state.loading">
+            <div class="mb_dashboard__loading">
+                <div class="mb_dashboard__spinner"></div>
+                <span>Loading dashboard…</span>
+            </div>
+        </t>
+        <t t-else="">
+            <!-- Header -->
+            <div class="mb_dashboard__header">
+                <div class="mb_dashboard__header-left">
+                    <div class="mb_dashboard__date" t-esc="state.todayLabel"/>
+                    <h1 class="mb_dashboard__title">Medical Center</h1>
+                </div>
+                <button class="mb_dashboard__new-btn" t-on-click="openNewAppointment">
+                    <span class="mb_dashboard__new-btn-icon">+</span>
+                    New Appointment
+                </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="mb_dashboard__kpis">
+                <div class="mb_dashboard__kpi mb_dashboard__kpi--primary" t-on-click="openTodayAppointments">
+                    <div class="mb_dashboard__kpi-icon">📋</div>
+                    <div class="mb_dashboard__kpi-value" t-esc="state.todayBookings"/>
+                    <div class="mb_dashboard__kpi-label">Today's Bookings</div>
+                    <div class="mb_dashboard__kpi-sub">
+                        <t t-esc="state.doneCount"/> completed · <t t-esc="state.inProgressCount"/> in progress
+                    </div>
+                </div>
+                <div class="mb_dashboard__kpi mb_dashboard__kpi--success">
+                    <div class="mb_dashboard__kpi-icon">💰</div>
+                    <div class="mb_dashboard__kpi-value" t-esc="formatAmount(state.paidToday)"/>
+                    <div class="mb_dashboard__kpi-label">Collected Today</div>
+                    <div class="mb_dashboard__kpi-sub">fully paid appointments</div>
+                </div>
+                <div class="mb_dashboard__kpi mb_dashboard__kpi--warning">
+                    <div class="mb_dashboard__kpi-icon">⏳</div>
+                    <div class="mb_dashboard__kpi-value" t-esc="formatAmount(state.pendingPayment)"/>
+                    <div class="mb_dashboard__kpi-label">Pending Payment</div>
+                    <div class="mb_dashboard__kpi-sub"><t t-esc="state.unpaidCount"/> unpaid appointments</div>
+                </div>
+                <div class="mb_dashboard__kpi mb_dashboard__kpi--info">
+                    <div class="mb_dashboard__kpi-icon">🏥</div>
+                    <div class="mb_dashboard__kpi-value" t-esc="state.todayRevenue > 0 ? formatAmount(state.todayRevenue) : '—'"/>
+                    <div class="mb_dashboard__kpi-label">Total Billed Today</div>
+                    <div class="mb_dashboard__kpi-sub">visit fees + services</div>
+                </div>
+            </div>
+
+            <!-- Clinic Stats -->
+            <div class="mb_dashboard__section">
+                <h2 class="mb_dashboard__section-title">Clinics — Today</h2>
+                <t t-if="state.clinicStats.length === 0">
+                    <div class="mb_dashboard__empty">No appointments booked yet today.</div>
+                </t>
+                <div class="mb_dashboard__clinics">
+                    <t t-foreach="state.clinicStats" t-as="clinic" t-key="clinic.id">
+                        <div class="mb_dashboard__clinic-card" t-on-click="() => this.openClinicAppointments(clinic.id)">
+                            <div class="mb_dashboard__clinic-color" t-attf-style="background: var(--mb-clinic-#{(clinic_index % 6) + 1})"/>
+                            <div class="mb_dashboard__clinic-body">
+                                <div class="mb_dashboard__clinic-name" t-esc="clinic.name"/>
+                                <div class="mb_dashboard__clinic-stats">
+                                    <span class="mb_dashboard__badge mb_dashboard__badge--count">
+                                        <t t-esc="clinic.count"/> bookings
+                                    </span>
+                                    <span class="mb_dashboard__badge mb_dashboard__badge--revenue">
+                                        <t t-esc="formatAmount(clinic.revenue)"/>
+                                    </span>
+                                    <span t-if="clinic.done > 0" class="mb_dashboard__badge mb_dashboard__badge--done">
+                                        <t t-esc="clinic.done"/> done
+                                    </span>
+                                    <span t-if="clinic.unpaid > 0" class="mb_dashboard__badge mb_dashboard__badge--unpaid">
+                                        <t t-esc="clinic.unpaid"/> unpaid
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mb_dashboard__clinic-arrow">›</div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Live Queue -->
+            <div class="mb_dashboard__section">
+                <div class="mb_dashboard__section-header">
+                    <h2 class="mb_dashboard__section-title">Live Queue</h2>
+                    <button class="mb_dashboard__refresh-btn" t-on-click="refresh">↻ Refresh</button>
+                </div>
+                <t t-if="state.queueItems.length === 0">
+                    <div class="mb_dashboard__empty">No active appointments in queue right now.</div>
+                </t>
+                <div class="mb_dashboard__queue">
+                    <t t-foreach="state.queueItems" t-as="apt" t-key="apt.id">
+                        <div t-attf-class="mb_dashboard__queue-row mb_dashboard__queue-row--#{apt.state}">
+                            <div class="mb_dashboard__queue-num">#<t t-esc="apt.queue_number"/></div>
+                            <div class="mb_dashboard__queue-info">
+                                <div class="mb_dashboard__queue-patient" t-esc="apt.patient_id[1]"/>
+                                <div class="mb_dashboard__queue-clinic" t-esc="apt.clinic_id[1]"/>
+                            </div>
+                            <div class="mb_dashboard__queue-state">
+                                <span t-attf-class="mb_dashboard__status mb_dashboard__status--#{apt.state}">
+                                    <t t-if="apt.state === 'draft'">Waiting</t>
+                                    <t t-elif="apt.state === 'in_progress'">In Progress</t>
+                                    <t t-else="">Done</t>
+                                </span>
+                            </div>
+                            <div class="mb_dashboard__queue-payment">
+                                <span t-attf-class="mb_dashboard__status mb_dashboard__status--pay-#{apt.payment_state}">
+                                    <t t-esc="apt.payment_state"/>
+                                </span>
+                            </div>
+                            <div class="mb_dashboard__queue-amount" t-esc="formatAmount(apt.total_amount)"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </div>
+</t>
+
+</templates>

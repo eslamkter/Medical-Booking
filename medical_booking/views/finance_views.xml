@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_medical_appointment_pivot" model="ir.ui.view">
+        <field name="name">medical.appointment.pivot</field>
+        <field name="model">medical.appointment</field>
+        <field name="arch" type="xml">
+            <pivot string="Revenue Analysis">
+                <field name="clinic_id" type="row"/>
+                <field name="total_amount" type="measure"/>
+                <field name="amount_paid" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_medical_finance" model="ir.actions.act_window">
+        <field name="name">Revenue &amp; Finance</field>
+        <field name="res_model">medical.appointment</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_medical_appointment_search"/>
+    </record>
+</odoo>

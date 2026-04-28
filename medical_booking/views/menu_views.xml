@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_medical_root"
+              name="Medical Center"
+              sequence="10"
+              web_icon="medical_booking,static/src/img/icon.png"/>
+
+    <menuitem id="menu_medical_appointments_root"
+              name="Appointments"
+              parent="menu_medical_root"
+              sequence="20"/>
+
+    <menuitem id="menu_medical_finance_root"
+              name="Finance"
+              parent="menu_medical_root"
+              sequence="40"/>
+
+    <menuitem id="menu_medical_config_root"
+              name="Configuration"
+              parent="menu_medical_root"
+              sequence="99"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_medical_appointment_all"
+              name="All Appointments"
+              parent="menu_medical_appointments_root"
+              action="action_medical_appointment_new"
+              sequence="10"/>
+
+    <menuitem id="menu_medical_patient"
+              name="Patients"
+              parent="menu_medical_appointments_root"
+              action="action_medical_patient"
+              sequence="20"/>
+
+    <menuitem id="menu_medical_finance"
+              name="Revenue Analysis"
+              parent="menu_medical_finance_root"
+              action="action_medical_finance"
+              sequence="10"/>
+
+    <menuitem id="menu_medical_clinics"
+              name="Clinics"
+              parent="menu_medical_config_root"
+              action="action_medical_clinic"
+              sequence="10"/>
+
+    <menuitem id="menu_medical_doctors"
+              name="Doctors"
+              parent="menu_medical_config_root"
+              action="action_medical_doctor"
+              sequence="20"/>
+</odoo>

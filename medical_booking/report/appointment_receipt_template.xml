@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_appointment_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <!-- Header -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h2 style="color:#2c7be5;">Medical Center</h2>
+                            <p class="text-muted">Booking Receipt</p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h1 style="font-size:2rem; color:#2c7be5; font-weight:bold;">
+                                RECEIPT
+                            </h1>
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <!-- Booking Info Banner -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div style="background:#f0f7ff; border:2px solid #2c7be5; border-radius:8px; padding:16px; text-align:center;">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <strong style="font-size:0.85rem; color:#6c757d; display:block;">BOOKING REF</strong>
+                                        <span style="font-size:1.4rem; font-weight:bold; color:#2c7be5;">
+                                            <t t-esc="doc.booking_ref"/>
+                                        </span>
+                                    </div>
+                                    <div class="col-4">
+                                        <strong style="font-size:0.85rem; color:#6c757d; display:block;">QUEUE NUMBER</strong>
+                                        <span style="font-size:2rem; font-weight:bold; color:#e63757;">
+                                            #<t t-esc="doc.queue_number"/>
+                                        </span>
+                                    </div>
+                                    <div class="col-4">
+                                        <strong style="font-size:0.85rem; color:#6c757d; display:block;">DATE &amp; TIME</strong>
+                                        <span style="font-size:1rem; font-weight:bold;">
+                                            <t t-esc="doc.appointment_date" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient & Clinic Details -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h5 style="border-bottom:2px solid #2c7be5; padding-bottom:5px; color:#2c7be5;">
+                                Patient Information
+                            </h5>
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Name:</strong></td>
+                                    <td><t t-esc="doc.patient_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Patient ID:</strong></td>
+                                    <td><t t-esc="doc.patient_id.ref"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phone:</strong></td>
+                                    <td><t t-esc="doc.patient_id.phone"/></td>
+                                </tr>
+                                <tr t-if="doc.complaint">
+                                    <td><strong>Complaint:</strong></td>
+                                    <td><t t-esc="doc.complaint"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-6">
+                            <h5 style="border-bottom:2px solid #2c7be5; padding-bottom:5px; color:#2c7be5;">
+                                Clinic Details
+                            </h5>
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Clinic:</strong></td>
+                                    <td><t t-esc="doc.clinic_id.name"/></td>
+                                </tr>
+                                <tr t-if="doc.doctor_id">
+                                    <td><strong>Doctor:</strong></td>
+                                    <td><t t-esc="doc.doctor_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status:</strong></td>
+                                    <td>
+                                        <span t-attf-style="font-weight:bold; color:#{doc.state == 'done' and '#00b894' or '#2c7be5'};">
+                                            <t t-esc="dict(doc._fields['state'].selection).get(doc.state, doc.state).upper()"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Services Table -->
+                    <h5 style="border-bottom:2px solid #2c7be5; padding-bottom:5px; color:#2c7be5;">
+                        Billing Details
+                    </h5>
+                    <table class="table table-sm table-hover" style="margin-top:10px;">
+                        <thead style="background:#2c7be5; color:white;">
+                            <tr>
+                                <th>Description</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-end">Unit Price</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Visit Fee Row -->
+                            <tr>
+                                <td>
+                                    <strong>Consultation / Visit Fee</strong>
+                                    <br/><small class="text-muted"><t t-esc="doc.clinic_id.name"/> Clinic</small>
+                                </td>
+                                <td class="text-center">1</td>
+                                <td class="text-end">
+                                    <t t-esc="doc.visit_price"
+                                       t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="doc.visit_price"
+                                       t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </td>
+                            </tr>
+                            <!-- Additional Services -->
+                            <t t-foreach="doc.additional_service_ids" t-as="service">
+                                <tr>
+                                    <td>
+                                        <t t-esc="service.name"/>
+                                        <t t-if="service.notes">
+                                            <br/><small class="text-muted"><t t-esc="service.notes"/></small>
+                                        </t>
+                                    </td>
+                                    <td class="text-center"><t t-esc="service.qty"/></td>
+                                    <td class="text-end">
+                                        <t t-esc="service.price"
+                                           t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="service.subtotal"
+                                           t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr style="border-top:2px solid #dee2e6;">
+                                <td colspan="3" class="text-end"><strong>Total Amount</strong></td>
+                                <td class="text-end">
+                                    <strong>
+                                        <t t-esc="doc.total_amount"
+                                           t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end">Amount Paid</td>
+                                <td class="text-end" style="color:#00b894; font-weight:bold;">
+                                    <t t-esc="doc.amount_paid"
+                                       t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr t-if="doc.amount_due > 0">
+                                <td colspan="3" class="text-end">Amount Due</td>
+                                <td class="text-end" style="color:#e63757; font-weight:bold;">
+                                    <t t-esc="doc.amount_due"
+                                       t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <!-- Payment Status Badge -->
+                    <div class="text-center mt-3">
+                        <t t-if="doc.payment_state == 'paid'">
+                            <span style="display:inline-block; background:#00b894; color:white; font-size:1.2rem; font-weight:bold; padding:8px 32px; border-radius:30px;">
+                                ✓ PAID IN FULL
+                            </span>
+                        </t>
+                        <t t-elif="doc.payment_state == 'partial'">
+                            <span style="display:inline-block; background:#f6c23e; color:#333; font-size:1.2rem; font-weight:bold; padding:8px 32px; border-radius:30px;">
+                                PARTIAL PAYMENT
+                            </span>
+                        </t>
+                        <t t-else="">
+                            <span style="display:inline-block; background:#e63757; color:white; font-size:1.2rem; font-weight:bold; padding:8px 32px; border-radius:30px;">
+                                PAYMENT PENDING
+                            </span>
+                        </t>
+                    </div>
+
+                    <!-- Footer Note -->
+                    <div class="mt-4 text-center text-muted" style="font-size:0.85rem; border-top:1px solid #dee2e6; padding-top:12px;">
+                        <p>Thank you for choosing our Medical Center. Please keep this receipt for your records.</p>
+                        <p>For inquiries, please quote your Booking Reference: <strong><t t-esc="doc.booking_ref"/></strong></p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
